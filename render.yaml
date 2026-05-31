@@ -1,0 +1,15 @@
+# Render Blueprint. On render.com: New + → Blueprint → connect this GitHub repo.
+# Render builds the Dockerfile and gives you an HTTPS URL, redeploying on every push.
+services:
+  - type: web
+    name: dsa-lab
+    runtime: docker
+    plan: free            # free sleeps when idle + 512MB RAM; bump to "starter" for always-on
+    healthCheckPath: /api/health
+    envVars:
+      # Set a password so only people you share it with can run code on the server.
+      # Leave blank for fully-open access (anyone with the URL can execute code).
+      - key: APP_PASSWORD
+        sync: false
+      # NOTE: no OPENAI_API_KEY here on purpose — each visitor enters their OWN key
+      # in the app's ⚙ Settings (stored only in their browser).

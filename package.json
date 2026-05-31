@@ -1,0 +1,14 @@
+{
+  "name": "dsa-lab",
+  "version": "1.0.0",
+  "description": "Personal DSA learning IDE: code Java/Python, run test cases, get line-by-line walkthroughs with real variable values.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "setup": "node server/setup.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

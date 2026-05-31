@@ -1,0 +1,7 @@
+node_modules/
+server.log
+tmp/
+**/__pycache__/
+server/tracer/*.class
+.DS_Store
+.env

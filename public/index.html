@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Lab</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">DSA&nbsp;<span>Lab</span></div>
+    <div class="controls">
+      <select id="language" title="Language">
+        <option value="java">Java</option>
+        <option value="python">Python</option>
+      </select>
+      <button id="btn-run" class="btn primary">▶ Run Tests</button>
+      <button id="btn-trace" class="btn">🔎 Trace &amp; Walkthrough</button>
+      <button id="btn-explain" class="btn">💡 Explain</button>
+      <button id="btn-settings" class="btn ghost" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: problem + editor -->
+    <section class="left">
+      <details class="problem" open>
+        <summary>Problem</summary>
+        <textarea id="problem" placeholder="Paste the problem statement here (optional, but it makes explanations better)…"></textarea>
+      </details>
+      <div id="editor" class="editor"></div>
+      <div class="editor-status" id="editor-status">Ready.</div>
+    </section>
+
+    <!-- RIGHT: tabs -->
+    <section class="right">
+      <nav class="tabs">
+        <button class="tab active" data-tab="tests">Test Cases</button>
+        <button class="tab" data-tab="results">Results <span id="results-badge" class="badge"></span></button>
+        <button class="tab" data-tab="walk">Walkthrough</button>
+        <button class="tab" data-tab="explain">Explanation</button>
+      </nav>
+
+      <div class="tab-body">
+        <!-- TESTS -->
+        <div class="panel active" data-panel="tests">
+          <div class="panel-head">
+            <span>Each case feeds <b>input</b> to stdin and compares stdout to <b>expected</b>.</span>
+            <button id="add-test" class="btn small">+ Add case</button>
+          </div>
+          <div id="tests-list"></div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="panel" data-panel="results">
+          <div id="results-list" class="empty">Run your tests to see results.</div>
+        </div>
+
+        <!-- WALKTHROUGH -->
+        <div class="panel" data-panel="walk">
+          <div class="walk-head">
+            <label>Walk through:
+              <select id="walk-input"></select>
+            </label>
+            <button id="walk-run" class="btn small">Trace</button>
+          </div>
+          <div id="walk-empty" class="empty">Trace an input to step through the code with real values.</div>
+          <div id="walk-body" class="hidden">
+            <div class="walk-controls">
+              <button id="walk-first" class="btn small">⏮</button>
+              <button id="walk-prev" class="btn small">◀ Prev</button>
+              <button id="walk-play" class="btn small">▶ Play</button>
+              <button id="walk-next" class="btn small">Next ▶</button>
+              <button id="walk-last" class="btn small">⏭</button>
+            </div>
+            <input type="range" id="walk-slider" min="0" max="0" value="0" />
+            <div class="walk-meta">
+              <span>Step <b id="walk-stepno">0</b> / <span id="walk-total">0</span></span>
+              <span>Line <b id="walk-line">–</b></span>
+              <span>Call: <b id="walk-method">–</b></span>
+              <span>Depth <b id="walk-depth">–</b></span>
+            </div>
+            <div id="walk-truncated" class="warn hidden"></div>
+
+            <div id="walk-narration" class="narration"></div>
+
+            <section id="walk-viz-section" class="hidden">
+              <h4>Data structures</h4>
+              <div id="walk-viz" class="viz"></div>
+            </section>
+
+            <h4>Variables</h4>
+            <table class="vars"><tbody id="walk-vars"></tbody></table>
+
+            <section id="walk-stack-section" class="hidden">
+              <h4>Call stack</h4>
+              <div id="walk-stack" class="stack"></div>
+            </section>
+
+            <h4>Program output</h4>
+            <pre id="walk-output" class="prog-out"></pre>
+          </div>
+        </div>
+
+        <!-- EXPLANATION -->
+        <div class="panel" data-panel="explain">
+          <div id="explain-body" class="empty markdown">
+            Click <b>Explain</b> to get a line-by-line walkthrough built on the real trace.
+            <br />Requires an OpenAI API key (set it in ⚙ Settings).
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings modal -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Settings</h3>
+      <label>OpenAI API key
+        <input type="password" id="api-key" placeholder="sk-…" />
+      </label>
+      <p class="hint">Stored only in your browser (localStorage). Used for the <b>Explain</b> feature. If the server already has <code>OPENAI_API_KEY</code> set, you can leave this blank.</p>
+      <div class="modal-actions">
+        <button id="settings-save" class="btn primary">Save</button>
+        <button id="settings-close" class="btn ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
